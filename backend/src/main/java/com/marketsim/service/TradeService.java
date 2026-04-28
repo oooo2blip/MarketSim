@@ -34,7 +34,8 @@ public class TradeService {
             throw new RuntimeException("购买数量必须大于0");
         }
         
-        BigDecimal totalCost = resource.getCurrentPrice().multiply(BigDecimal.valueOf(quantity));
+        BigDecimal buyPrice = resource.getCurrentPrice();
+        BigDecimal totalCost = buyPrice.multiply(BigDecimal.valueOf(quantity));
         
         if (user.getCash().compareTo(totalCost) < 0) {
             throw new RuntimeException("余额不足");
@@ -48,19 +49,25 @@ public class TradeService {
         
         if (existingHolding.isPresent()) {
             holding = existingHolding.get();
-            holding.setQuantity(holding.getQuantity() + quantity);
+            holding.addQuantity(quantity, buyPrice);
         } else {
             holding = new Holding();
             holding.setUser(user);
             holding.setResource(resource);
-            holding.setQuantity(quantity);
+            holding.addQuantity(quantity, buyPrice);
         }
         
         holdingRepository.save(holding);
         
         BigDecimal newPrice = resource.getCurrentPrice().add(BigDecimal.ONE);
         resource.setCurrentPrice(newPrice);
-        resource.setUpdatedAt(java.time.LocalDateTime.now());
+        resource.setTradeCount(resource.getTradeCount() + 1);
+        resource.setTotalVolume(resource.getTotalVolume() + quantity);
+        
+        if (resource.getDailyHigh() == null || newPrice.compareTo(resource.getDailyHigh()) > 0) {
+            resource.setDailyHigh(newPrice);
+        }
+        
         resourceRepository.save(resource);
         
         return TradeResponse.builder()
@@ -69,7 +76,7 @@ public class TradeService {
                 .resourceId(resource.getId())
                 .resourceName(resource.getName())
                 .quantity(quantity)
-                .price(resource.getCurrentPrice())
+                .price(newPrice)
                 .totalCost(totalCost)
                 .remainingCash(user.getCash())
                 .build();
@@ -95,12 +102,14 @@ public class TradeService {
             throw new RuntimeException("持仓数量不足");
         }
         
-        BigDecimal totalRevenue = resource.getCurrentPrice().multiply(BigDecimal.valueOf(quantity));
+        BigDecimal sellPrice = resource.getCurrentPrice();
+        BigDecimal totalRevenue = sellPrice.multiply(BigDecimal.valueOf(quantity));
         
         user.setCash(user.getCash().add(totalRevenue));
         userRepository.save(user);
         
-        holding.setQuantity(holding.getQuantity() - quantity);
+        holding.removeQuantity(quantity, sellPrice);
+        
         if (holding.getQuantity() <= 0) {
             holdingRepository.delete(holding);
         } else {
@@ -111,8 +120,15 @@ public class TradeService {
         if (newPrice.compareTo(BigDecimal.ONE) < 0) {
             newPrice = BigDecimal.ONE;
         }
+        
         resource.setCurrentPrice(newPrice);
-        resource.setUpdatedAt(java.time.LocalDateTime.now());
+        resource.setTradeCount(resource.getTradeCount() + 1);
+        resource.setTotalVolume(resource.getTotalVolume() + quantity);
+        
+        if (resource.getDailyLow() == null || newPrice.compareTo(resource.getDailyLow()) < 0) {
+            resource.setDailyLow(newPrice);
+        }
+        
         resourceRepository.save(resource);
         
         return TradeResponse.builder()
@@ -121,7 +137,7 @@ public class TradeService {
                 .resourceId(resource.getId())
                 .resourceName(resource.getName())
                 .quantity(quantity)
-                .price(resource.getCurrentPrice())
+                .price(newPrice)
                 .totalCost(totalRevenue)
                 .remainingCash(user.getCash())
                 .build();
