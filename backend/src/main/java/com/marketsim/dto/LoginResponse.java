@@ -1,50 +1,87 @@
-package com.marketsim.util;
+package com.marketsim.dto;
 
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.algorithms.Algorithm;
-import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.auth0.jwt.interfaces.DecodedJWT;
-import com.marketsim.config.JwtProperties;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
-import java.util.Date;
+import java.math.BigDecimal;
 
-@Component
-@RequiredArgsConstructor
-public class JwtUtil {
-    private final JwtProperties jwtProperties;
-    
-    public String generateToken(String username, Long userId) {
-        return JWT.create()
-                .withSubject(username)
-                .withClaim("userId", userId)
-                .withIssuedAt(new Date())
-                .withExpiresAt(new Date(System.currentTimeMillis() + jwtProperties.getExpiration()))
-                .sign(Algorithm.HMAC256(jwtProperties.getSecret()));
+public class LoginResponse {
+    private String token;
+    private Long userId;
+    private String username;
+    private BigDecimal cash;
+
+    public LoginResponse() {
     }
-    
-    public String extractUsername(String token) {
-        return JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                .build()
-                .verify(token)
-                .getSubject();
+
+    public LoginResponse(String token, Long userId, String username, BigDecimal cash) {
+        this.token = token;
+        this.userId = userId;
+        this.username = username;
+        this.cash = cash;
     }
-    
-    public Long extractUserId(String token) {
-        DecodedJWT jwt = JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                .build()
-                .verify(token);
-        return jwt.getClaim("userId").asLong();
+
+    public static LoginResponseBuilder builder() {
+        return new LoginResponseBuilder();
     }
-    
-    public boolean validateToken(String token) {
-        try {
-            JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                    .build()
-                    .verify(token);
-            return true;
-        } catch (JWTVerificationException e) {
-            return false;
+
+    public static class LoginResponseBuilder {
+        private String token;
+        private Long userId;
+        private String username;
+        private BigDecimal cash;
+
+        public LoginResponseBuilder token(String token) {
+            this.token = token;
+            return this;
         }
+
+        public LoginResponseBuilder userId(Long userId) {
+            this.userId = userId;
+            return this;
+        }
+
+        public LoginResponseBuilder username(String username) {
+            this.username = username;
+            return this;
+        }
+
+        public LoginResponseBuilder cash(BigDecimal cash) {
+            this.cash = cash;
+            return this;
+        }
+
+        public LoginResponse build() {
+            return new LoginResponse(token, userId, username, cash);
+        }
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public BigDecimal getCash() {
+        return cash;
+    }
+
+    public void setCash(BigDecimal cash) {
+        this.cash = cash;
     }
 }

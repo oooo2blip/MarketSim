@@ -4,15 +4,18 @@ import com.marketsim.entity.Holding;
 import com.marketsim.entity.User;
 import com.marketsim.repository.HoldingRepository;
 import com.marketsim.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
     private final HoldingRepository holdingRepository;
+    
+    public UserService(UserRepository userRepository, HoldingRepository holdingRepository) {
+        this.userRepository = userRepository;
+        this.holdingRepository = holdingRepository;
+    }
     
     public User getUserById(Long id) {
         return userRepository.findById(id)

@@ -2,14 +2,16 @@ package com.marketsim.service;
 
 import com.marketsim.entity.Resource;
 import com.marketsim.repository.ResourceRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class ResourceService {
     private final ResourceRepository resourceRepository;
+    
+    public ResourceService(ResourceRepository resourceRepository) {
+        this.resourceRepository = resourceRepository;
+    }
     
     public List<Resource> getAllResources() {
         return resourceRepository.findAll();

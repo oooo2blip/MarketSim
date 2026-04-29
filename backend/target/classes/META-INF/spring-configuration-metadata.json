@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "name": "initial",
+      "type": "com.marketsim.config.InitialCashProperties",
+      "sourceType": "com.marketsim.config.InitialCashProperties"
+    },
+    {
+      "name": "jwt",
+      "type": "com.marketsim.config.JwtProperties",
+      "sourceType": "com.marketsim.config.JwtProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "initial.cash",
+      "type": "java.lang.Double",
+      "sourceType": "com.marketsim.config.InitialCashProperties",
+      "defaultValue": 10000
+    },
+    {
+      "name": "jwt.expiration",
+      "type": "java.lang.Long",
+      "sourceType": "com.marketsim.config.JwtProperties"
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "sourceType": "com.marketsim.config.JwtProperties"
+    }
+  ],
+  "hints": []
+}

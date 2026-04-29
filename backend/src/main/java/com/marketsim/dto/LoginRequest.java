@@ -1,50 +1,22 @@
-package com.marketsim.util;
+package com.marketsim.dto;
 
-import com.auth0.jwt.JWT;
-import com.auth0.jwt.algorithms.Algorithm;
-import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.auth0.jwt.interfaces.DecodedJWT;
-import com.marketsim.config.JwtProperties;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
-import java.util.Date;
+public class LoginRequest {
+    private String username;
+    private String password;
 
-@Component
-@RequiredArgsConstructor
-public class JwtUtil {
-    private final JwtProperties jwtProperties;
-    
-    public String generateToken(String username, Long userId) {
-        return JWT.create()
-                .withSubject(username)
-                .withClaim("userId", userId)
-                .withIssuedAt(new Date())
-                .withExpiresAt(new Date(System.currentTimeMillis() + jwtProperties.getExpiration()))
-                .sign(Algorithm.HMAC256(jwtProperties.getSecret()));
+    public String getUsername() {
+        return username;
     }
-    
-    public String extractUsername(String token) {
-        return JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                .build()
-                .verify(token)
-                .getSubject();
+
+    public void setUsername(String username) {
+        this.username = username;
     }
-    
-    public Long extractUserId(String token) {
-        DecodedJWT jwt = JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                .build()
-                .verify(token);
-        return jwt.getClaim("userId").asLong();
+
+    public String getPassword() {
+        return password;
     }
-    
-    public boolean validateToken(String token) {
-        try {
-            JWT.require(Algorithm.HMAC256(jwtProperties.getSecret()))
-                    .build()
-                    .verify(token);
-            return true;
-        } catch (JWTVerificationException e) {
-            return false;
-        }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

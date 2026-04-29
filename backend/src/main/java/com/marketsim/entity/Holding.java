@@ -1,11 +1,9 @@
 package com.marketsim.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Data
 @Entity
 @Table(name = "holdings", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"user_id", "resource_id"})
@@ -128,5 +126,101 @@ public class Holding {
             .multiply(BigDecimal.valueOf(100));
         return (percentage.compareTo(BigDecimal.ZERO) >= 0 ? "+" : "")
             + percentage.setScale(2, BigDecimal.ROUND_HALF_UP) + "%";
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Resource getResource() {
+        return resource;
+    }
+
+    public void setResource(Resource resource) {
+        this.resource = resource;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public BigDecimal getTotalCost() {
+        return totalCost;
+    }
+
+    public void setTotalCost(BigDecimal totalCost) {
+        this.totalCost = totalCost;
+    }
+
+    public BigDecimal getAvgCostPrice() {
+        return avgCostPrice;
+    }
+
+    public void setAvgCostPrice(BigDecimal avgCostPrice) {
+        this.avgCostPrice = avgCostPrice;
+    }
+
+    public BigDecimal getLastBuyPrice() {
+        return lastBuyPrice;
+    }
+
+    public void setLastBuyPrice(BigDecimal lastBuyPrice) {
+        this.lastBuyPrice = lastBuyPrice;
+    }
+
+    public BigDecimal getLastSellPrice() {
+        return lastSellPrice;
+    }
+
+    public void setLastSellPrice(BigDecimal lastSellPrice) {
+        this.lastSellPrice = lastSellPrice;
+    }
+
+    public BigDecimal getRealizedProfit() {
+        return realizedProfit;
+    }
+
+    public void setRealizedProfit(BigDecimal realizedProfit) {
+        this.realizedProfit = realizedProfit;
+    }
+
+    public LocalDateTime getLastTradeTime() {
+        return lastTradeTime;
+    }
+
+    public void setLastTradeTime(LocalDateTime lastTradeTime) {
+        this.lastTradeTime = lastTradeTime;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

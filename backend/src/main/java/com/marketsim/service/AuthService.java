@@ -7,19 +7,24 @@ import com.marketsim.dto.RegisterRequest;
 import com.marketsim.entity.User;
 import com.marketsim.repository.UserRepository;
 import com.marketsim.util.JwtUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 @Service
-@RequiredArgsConstructor
 public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final InitialCashProperties initialCashProperties;
+    
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtUtil jwtUtil, InitialCashProperties initialCashProperties) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
+        this.initialCashProperties = initialCashProperties;
+    }
     
     @Transactional
     public User register(RegisterRequest request) {

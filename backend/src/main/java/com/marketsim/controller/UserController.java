@@ -6,7 +6,6 @@ import com.marketsim.entity.Holding;
 import com.marketsim.entity.User;
 import com.marketsim.service.UserService;
 import com.marketsim.util.JwtUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
@@ -15,10 +14,14 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
-@RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
     private final JwtUtil jwtUtil;
+    
+    public UserController(UserService userService, JwtUtil jwtUtil) {
+        this.userService = userService;
+        this.jwtUtil = jwtUtil;
+    }
     
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser(

@@ -1,12 +1,13 @@
 package com.marketsim.repository;
 
-import com.marketsim.entity.User;
+import com.marketsim.entity.Holding;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByUsername(String username);
-    boolean existsByUsername(String username);
+public interface HoldingRepository extends JpaRepository<Holding, Long> {
+    List<Holding> findByUserId(Long userId);
+    Optional<Holding> findByUserIdAndResourceId(Long userId, Long resourceId);
 }

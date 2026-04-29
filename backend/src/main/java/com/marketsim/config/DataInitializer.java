@@ -2,16 +2,18 @@ package com.marketsim.config;
 
 import com.marketsim.entity.Resource;
 import com.marketsim.repository.ResourceRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
 @Component
-@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
     
     private final ResourceRepository resourceRepository;
+    
+    public DataInitializer(ResourceRepository resourceRepository) {
+        this.resourceRepository = resourceRepository;
+    }
     
     @Override
     public void run(String... args) {

@@ -8,18 +8,22 @@ import com.marketsim.entity.User;
 import com.marketsim.repository.HoldingRepository;
 import com.marketsim.repository.ResourceRepository;
 import com.marketsim.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class TradeService {
     private final UserRepository userRepository;
     private final ResourceRepository resourceRepository;
     private final HoldingRepository holdingRepository;
+    
+    public TradeService(UserRepository userRepository, ResourceRepository resourceRepository, HoldingRepository holdingRepository) {
+        this.userRepository = userRepository;
+        this.resourceRepository = resourceRepository;
+        this.holdingRepository = holdingRepository;
+    }
     
     @Transactional
     public TradeResponse buy(Long userId, TradeRequest request) {
